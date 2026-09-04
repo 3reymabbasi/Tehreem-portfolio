@@ -13,6 +13,7 @@ const PROJECTS = [
     desc: "Cross-platform parking app built with Flutter and Firebase — live slot availability, QR-code entry/exit validation.",
     stack: ["Flutter", "Firebase", "Dart"],
     link: "https://github.com/3reymabbasi/Parkify-Mobile-App",
+    video: "https://www.youtube.com/embed/vb1GfL1WUC8",
   },
   {
     title: "Satellite Object Detection & Road Segmentation",
@@ -258,6 +259,9 @@ export default function App() {
         .proj-stack { display: flex; flex-wrap: wrap; gap: 8px; }
         .proj-stack span { font-family: 'JetBrains Mono', monospace; font-size: 11px; border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; color: var(--muted); }
         .proj-link { margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--violet); }
+        a.proj-link { text-decoration: none; display: inline-block; }
+        .proj-video { margin: 6px 0 20px; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 9 / 16; max-width: 220px; }
+        .proj-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 
         /* CONTACT */
         .contact { text-align: center; padding-bottom: 110px; }
@@ -380,23 +384,46 @@ export default function App() {
       <section id="projects">
         <Reveal className="head"><h2>Selected Projects</h2></Reveal>
         <div className="proj-grid">
-          {PROJECTS.map((p, i) => (
-            <Reveal
-              key={p.title}
-              delay={i * 90}
-              as="a"
-              className="lift-card proj-card"
-              href={p.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="proj-tag">{p.tag}</div>
-              <div className="proj-title">{p.title}</div>
-              <div className="proj-desc">{p.desc}</div>
-              <div className="proj-stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
-              <div className="proj-link">View on GitHub →</div>
-            </Reveal>
-          ))}
+          {PROJECTS.map((p, i) =>
+            p.video ? (
+              <Reveal
+                key={p.title}
+                delay={i * 90}
+                as="div"
+                className="lift-card proj-card"
+              >
+                <div className="proj-tag">{p.tag}</div>
+                <div className="proj-title">{p.title}</div>
+                <div className="proj-desc">{p.desc}</div>
+                <div className="proj-video">
+                  <iframe
+                    src={p.video}
+                    title={`${p.title} demo video`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="proj-stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
+                <a className="proj-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+              </Reveal>
+            ) : (
+              <Reveal
+                key={p.title}
+                delay={i * 90}
+                as="a"
+                className="lift-card proj-card"
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="proj-tag">{p.tag}</div>
+                <div className="proj-title">{p.title}</div>
+                <div className="proj-desc">{p.desc}</div>
+                <div className="proj-stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
+                <div className="proj-link">View on GitHub →</div>
+              </Reveal>
+            )
+          )}
         </div>
       </section>
 
